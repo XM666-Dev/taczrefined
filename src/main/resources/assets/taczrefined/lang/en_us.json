@@ -1,0 +1,23 @@
+{
+  "taczrefined.configuration.thrustDamageBonus": "Gun Thrust Damage Bonus",
+  "taczrefined.configuration.thrustDamageBonus.tooltip": "Flat attack damage added to vanilla melee attacks while holding a gun, before critical hits and armor. Default 3.0. Set to 0.0 to disable.",
+  "taczrefined.configuration.title": "TaCZ Refined Configuration",
+  "taczrefined.configuration.section.taczrefined.client.toml": "Client Settings",
+  "taczrefined.configuration.section.taczrefined.client.toml.title": "TaCZ Refined Client Settings",
+  "taczrefined.configuration.section.taczrefined.server.toml": "Server Settings",
+  "taczrefined.configuration.section.taczrefined.server.toml.title": "TaCZ Refined Server Settings",
+  "taczrefined.configuration.reloadOnEmptyShoot": "Reload Empty Guns with Fire Button",
+  "taczrefined.configuration.reloadOnEmptyShoot.tooltip": "Pressing the fire button with an empty gun starts reloading.",
+  "taczrefined.configuration.allowMeleeAndShoot": "Allow Melee and Firing Together",
+  "taczrefined.configuration.allowMeleeAndShoot.tooltip": "Allow the same input to trigger vanilla gun melee and firing. When disabled, melee input blocks firing even while melee is on cooldown.",
+  "taczrefined.configuration.allowMeleeWhileReloading": "Allow Melee While Reloading",
+  "taczrefined.configuration.allowMeleeWhileReloading.tooltip": "Allow vanilla gun melee attacks during reloads. Melee animations are skipped while reloading.",
+  "taczrefined.configuration.enableMeleeAnimation": "Enable Melee Animation",
+  "taczrefined.configuration.enableMeleeAnimation.tooltip": "Play the selected animation for vanilla gun melee attacks. Animation playback is skipped during reloads to preserve the reload animation.",
+  "taczrefined.configuration.bayonetAnimation": "Bayonet Melee Animation",
+  "taczrefined.configuration.bayonetAnimation.tooltip": "Select a native TaCZ bayonet melee animation. BAYONET_1 is the first forward thrust, while BAYONET_2 and BAYONET_3 select the second and third animations. A custom animation name overrides this setting.",
+  "taczrefined.configuration.customMeleeAnimation": "Custom Melee Animation",
+  "taczrefined.configuration.customMeleeAnimation.tooltip": "Enter an animation clip name to override the bayonet selection, or leave empty to use the enum setting. Uses the current gun's animations, with TaCZ default rifle animations as fallback. Unknown names skip animation playback.",
+  "taczrefined.configuration.meleeDamageMultiplier": "Gun Melee Damage Multiplier",
+  "taczrefined.configuration.meleeDamageMultiplier.tooltip": "Multiplier applied to TaCZ gun melee damage. 1.0 keeps the original damage and 2.0 doubles it."
+}
