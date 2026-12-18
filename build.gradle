@@ -81,6 +81,8 @@ configurations {
 dependencies {
     implementation "curse.maven:timeless-and-classics-zero-1028108:9623169"
     implementation "curse.maven:cloth-config-348521:5729127"
+    implementation "curse.maven:beyond-dimensions-1222890:10371830"
+    implementation "curse.maven:compixel-1715758:10356468"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

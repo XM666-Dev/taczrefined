@@ -1,4 +1,4 @@
-package com.xm666.taczrefined.config;
+package com.xm666.taczrefined.handler;
 
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;

@@ -1,8 +1,8 @@
 package com.xm666.taczrefined;
 
 import com.mojang.logging.LogUtils;
-import com.xm666.taczrefined.config.ClientConfigHandler;
-import com.xm666.taczrefined.config.TaCZRefinedConfig;
+import com.xm666.taczrefined.handler.ClientConfigHandler;
+import com.xm666.taczrefined.network.ReloadCheckPayloads;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -16,8 +16,9 @@ public class TaCZRefined {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public TaCZRefined(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.CLIENT, TaCZRefinedConfig.CLIENT_SPEC);
-        modContainer.registerConfig(ModConfig.Type.SERVER, TaCZRefinedConfig.SERVER_SPEC);
+        modEventBus.addListener(ReloadCheckPayloads::register);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, Config.SERVER_SPEC);
         if (!FMLEnvironment.dist.isClient()) return;
 
         ClientConfigHandler.register(modContainer);

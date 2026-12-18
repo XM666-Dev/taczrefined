@@ -10,16 +10,17 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class ApothicMelee implements AutoCloseable {
+public final class ApothicMeleeHandler implements AutoCloseable {
+    private static final String MODID = "apothic_attributes";
     private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(TaCZRefined.MODID, "melee_damage");
     private static final List<ResourceLocation> ATTRIBUTES = List.of(
-            ResourceLocation.parse("apothic_attributes:fire_damage"),
-            ResourceLocation.parse("apothic_attributes:cold_damage"));
+            ResourceLocation.fromNamespaceAndPath(MODID, "fire_damage"),
+            ResourceLocation.fromNamespaceAndPath(MODID, "cold_damage"));
 
     private final List<AttributeInstance> modified = new ArrayList<>(2);
 
-    public static ApothicMelee apply(LivingEntity attacker, double multiplier) {
-        var scope = new ApothicMelee();
+    public static ApothicMeleeHandler apply(LivingEntity attacker, double multiplier) {
+        var scope = new ApothicMeleeHandler();
         var modifier = new AttributeModifier(ID, multiplier - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         try {
             for (var key : ATTRIBUTES) {

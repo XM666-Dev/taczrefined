@@ -3,7 +3,10 @@
   "package": "com.xm666.taczrefined.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractGunItemMixin",
+    "EntityKineticBulletMixin",
     "ModernKineticGunItemMixin",
+    "ModernKineticGunScriptAPIMixin",
     "PlayerAttackMixin"
   ],
   "injectors": {
@@ -15,6 +18,7 @@
   "client": [
     "AnimationControllerMixin",
     "ClientPreventGunClickMixin",
+    "MeleeKeyMixin",
     "ShootKeyMixin"
   ]
 }

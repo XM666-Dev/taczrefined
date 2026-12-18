@@ -3,7 +3,7 @@ package com.xm666.taczrefined.mixin;
 import com.tacz.guns.client.gameplay.LocalPlayerSprint;
 import com.tacz.guns.client.input.ShootKey;
 import com.tacz.guns.util.InputExtraCheck;
-import com.xm666.taczrefined.config.TaCZRefinedConfig;
+import com.xm666.taczrefined.Config;
 import com.xm666.taczrefined.handler.ShootKeyHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -33,7 +33,7 @@ public class ShootKeyMixin {
             return;
         }
         boolean down = shootDown || (inGame && controllerShootDown);
-        if (ShootKeyHandler.handleShoot(player, down, TaCZRefinedConfig.RELOAD_ON_EMPTY_SHOOT.get())) {
+        if (ShootKeyHandler.handleShoot(player, down, Config.ENABLE_RELOAD_ON_EMPTY_SHOOT.get())) {
             LocalPlayerSprint.stopSprint = true;
             ci.cancel();
         }
