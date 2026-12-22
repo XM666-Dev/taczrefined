@@ -122,10 +122,35 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' 
 }
 
+def releaseChangelog = providers.provider {
+    def override = providers.environmentVariable('PUBLISH_CHANGELOG').orNull
+    if (override != null && !override.trim().isEmpty()) {
+        return override
+    }
+
+    def changelogFile = file('CHANGELOG.md')
+    if (!changelogFile.exists()) {
+        return ''
+    }
+
+    def currentHeading = "## ${project.version}"
+    def inCurrentRelease = false
+    def lines = []
+    changelogFile.getText('UTF-8').eachLine { line ->
+        if (line.trim() == currentHeading) {
+            inCurrentRelease = true
+        } else if (inCurrentRelease && line.startsWith('## ')) {
+            inCurrentRelease = false
+        } else if (inCurrentRelease) {
+            lines.add(line)
+        }
+    }
+    return lines.join('\n').trim()
+}
+
 publishMods {
     file = tasks.named('jar', Jar).flatMap { it.archiveFile }
-    changelog = providers.environmentVariable('PUBLISH_CHANGELOG').orElse(
-            providers.provider { file('CHANGELOG.md').exists() ? file('CHANGELOG.md').getText('UTF-8') : '' })
+    changelog = releaseChangelog
     type = STABLE
     modLoaders.add('neoforge')
 
