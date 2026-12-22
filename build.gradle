@@ -124,7 +124,8 @@ tasks.withType(JavaCompile).configureEach {
 
 publishMods {
     file = tasks.named('jar', Jar).flatMap { it.archiveFile }
-    changelog = providers.environmentVariable('PUBLISH_CHANGELOG').orElse('')
+    changelog = providers.environmentVariable('PUBLISH_CHANGELOG').orElse(
+            providers.provider { file('CHANGELOG.md').exists() ? file('CHANGELOG.md').getText('UTF-8') : '' })
     type = STABLE
     modLoaders.add('neoforge')
 
@@ -140,6 +141,7 @@ publishMods {
         projectId = providers.environmentVariable('MODRINTH_PROJECT_ID')
         accessToken = providers.environmentVariable('MODRINTH_TOKEN')
         minecraftVersions.add(minecraft_version)
+        projectDescription = providers.fileContents(layout.projectDirectory.file('README.md')).asText
     }
 }
 

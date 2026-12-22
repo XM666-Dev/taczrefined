@@ -18,7 +18,7 @@ logoFile="logo.png" #optional
 authors="ImmortalDamned"
 
 description='''
-A mod that adds some useful TaCZ adjustment features.
+Configurable TaCZ combat and quality-of-life adjustments for NeoForge 1.21.1, including two custom melee trigger routes, bullet knockback, and optional Beyond Dimensions ammunition integration. TaCZ is required; Beyond Dimensions is optional.
 '''
 
 [[mixins]]
