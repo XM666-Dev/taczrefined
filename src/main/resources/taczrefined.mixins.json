@@ -1,13 +1,14 @@
 {
   "required": true,
   "package": "com.xm666.taczrefined.mixin",
+  "plugin": "com.xm666.taczrefined.MixinConfigPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "AbstractGunItemMixin",
-    "EntityKineticBulletMixin",
-    "ModernKineticGunItemMixin",
-    "ModernKineticGunScriptAPIMixin",
-    "PlayerAttackMixin"
+    "beyonddimensions.AbstractGunItemMixin",
+    "beyonddimensions.ModernKineticGunScriptAPIMixin",
+    "taczrefined.EntityKineticBulletMixin",
+    "taczrefined.ModernKineticGunItemMixin",
+    "taczrefined.PlayerAttackMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -16,9 +17,10 @@
     "requireAnnotations": true
   },
   "client": [
-    "AnimationControllerMixin",
-    "ClientPreventGunClickMixin",
-    "MeleeKeyMixin",
-    "ShootKeyMixin"
+    "beyonddimensions.GunAnimationStateContextMixin",
+    "taczrefined.AnimationControllerMixin",
+    "taczrefined.ClientPreventGunClickMixin",
+    "taczrefined.MeleeKeyMixin",
+    "taczrefined.ShootKeyMixin"
   ]
 }

@@ -13,6 +13,8 @@ version="${mod_version}" #mandatory
 
 displayName="${mod_name}" #mandatory
 
+logoFile="logo.png" #optional
+
 authors="ImmortalDamned"
 
 description='''
@@ -48,7 +50,7 @@ config="${mod_id}.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="beyonddimensions"
-    type="required"
+    type="optional"
     versionRange="[0.9.0,)"
     ordering="AFTER"
     side="BOTH"

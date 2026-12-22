@@ -1,4 +1,4 @@
-package com.xm666.taczrefined.mixin;
+package com.xm666.taczrefined.mixin.taczrefined;
 
 import com.tacz.guns.api.client.animation.AnimationController;
 import com.xm666.taczrefined.handler.CustomMeleeHandler;

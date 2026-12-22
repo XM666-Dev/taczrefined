@@ -1,4 +1,4 @@
-package com.xm666.taczrefined.mixin;
+package com.xm666.taczrefined.mixin.taczrefined;
 
 import com.tacz.guns.api.client.gameplay.IClientPlayerGunOperator;
 import com.tacz.guns.api.item.IGun;

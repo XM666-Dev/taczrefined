@@ -1,4 +1,4 @@
-package com.xm666.taczrefined.mixin;
+package com.xm666.taczrefined.mixin.taczrefined;
 
 import com.tacz.guns.client.input.MeleeKey;
 import com.xm666.taczrefined.handler.CustomMeleeHandler;

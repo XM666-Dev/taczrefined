@@ -1,4 +1,4 @@
-package com.xm666.taczrefined.mixin;
+package com.xm666.taczrefined.mixin.beyonddimensions;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;

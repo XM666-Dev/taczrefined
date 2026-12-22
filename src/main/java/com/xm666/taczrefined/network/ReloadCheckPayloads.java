@@ -10,6 +10,18 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class ReloadCheckPayloads {
+    public static void register(RegisterPayloadHandlersEvent event) {
+        var registrar = event.registrar("1");
+        registrar.playToServer(Query.TYPE, StreamCodec.composite(ByteBufCodecs.VAR_INT, Query::id, Query::new),
+                (query, context) -> {
+                    var player = context.player();
+                    context.reply(new Reply(query.id(), BeyondDimensionsHandler.hasAmmo(player, player.getMainHandItem())));
+                });
+        registrar.playToClient(Reply.TYPE, StreamCodec.composite(ByteBufCodecs.VAR_INT, Reply::id,
+                        ByteBufCodecs.BOOL, Reply::available, Reply::new),
+                (reply, context) -> ClientReloadHandler.receive(context.player(), reply));
+    }
+
     public record Query(int id) implements CustomPacketPayload {
         static final Type<Query> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(TaCZRefined.MODID, "reload_query"));
 
@@ -24,17 +36,5 @@ public final class ReloadCheckPayloads {
         public Type<Reply> type() {
             return TYPE;
         }
-    }
-
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
-        registrar.playToServer(Query.TYPE, StreamCodec.composite(ByteBufCodecs.VAR_INT, Query::id, Query::new),
-                (query, context) -> {
-                    var player = context.player();
-                    context.reply(new Reply(query.id(), BeyondDimensionsHandler.hasAmmo(player, player.getMainHandItem())));
-                });
-        registrar.playToClient(Reply.TYPE, StreamCodec.composite(ByteBufCodecs.VAR_INT, Reply::id,
-                        ByteBufCodecs.BOOL, Reply::available, Reply::new),
-                (reply, context) -> ClientReloadHandler.receive(context.player(), reply));
     }
 }

@@ -1,4 +1,4 @@
-package com.xm666.taczrefined.mixin;
+package com.xm666.taczrefined.mixin.taczrefined;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
