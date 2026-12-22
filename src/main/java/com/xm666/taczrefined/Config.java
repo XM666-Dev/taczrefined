@@ -54,7 +54,7 @@ public final class Config {
                 .defineInRange("customMeleeDamageBonus", 4.0D, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         NATIVE_MELEE_DAMAGE_MULTIPLIER = builder
                 .comment(comment("nativeMeleeDamageMultiplier"))
-                .defineInRange("nativeMeleeDamageMultiplier", 2.0D, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+                .defineInRange("nativeMeleeDamageMultiplier", 4.0D, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         ENABLE_BULLET_KNOCKBACK = builder
                 .comment(comment("enableBulletKnockback"))
                 .define("enableBulletKnockback", true);
@@ -63,7 +63,7 @@ public final class Config {
                 .defineInRange("bulletBaseKnockback", 0.25D, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         BULLET_PLAYER_KNOCKBACK_MULTIPLIER = builder
                 .comment(comment("bulletPlayerKnockbackMultiplier"))
-                .defineInRange("bulletPlayerKnockbackMultiplier", 0.5D, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+                .defineInRange("bulletPlayerKnockbackMultiplier", 0.25D, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         ENABLE_BEYOND_DIMENSIONS_AMMO = builder
                 .comment(comment("enableBeyondDimensionsAmmo"))
                 .define("enableBeyondDimensionsAmmo", true);
